@@ -1,0 +1,10 @@
+# CMake / local build trees
+build/
+out/
+
+# Tooling caches (clangd, CMake user files, etc.)
+.cache/
+
+# VST3 SDK — clone separately (see CMakeLists.txt); too large for most repos
+vst3sdk/
+vst3dsk/

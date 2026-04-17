@@ -3,6 +3,8 @@
 #include "public.sdk/source/vst/vstaudioeffect.h"
 #include "pluginterfaces/vst/ivstparameterchanges.h"
 #include "parameters.h"
+#include <array>
+#include <cstdint>
 
 namespace AegisAudio {
 
@@ -62,6 +64,10 @@ private:
 
     /** Read and apply all parameter changes arriving in a process block. */
     void handleParameterChanges(Steinberg::Vst::IParameterChanges* changes);
+    void handleNoteEvents(Steinberg::Vst::IEventList* events);
+    void noteOn(int16_t pitch, int16_t velocity);
+    void noteOff(int16_t pitch);
+    float renderSawSynth();
 
     /** Reset internal DSP state (e.g. clear delay lines, reset filters). */
     void resetDSP();
@@ -81,10 +87,42 @@ private:
     // -----------------------------------------------------------------------
     double mSampleRate = 44100.0;
 
-    // TODO: add your reverb algorithm state here
-    // e.g.  float mDelayLine[MAX_DELAY_SAMPLES] = {};
-    //       int   mDelayWritePos = 0;
-    //       SchroederReverb mReverb;
+    static constexpr int kNumCombs = 4;
+    static constexpr int kNumAllpass = 2;
+    static constexpr int kMaxDelaySamples = 96000; // ~2s at 48k
+    static constexpr int kMaxVoices = 8;
+
+    struct Voice
+    {
+        bool active = false;
+        int16_t pitch = -1;
+        float velocity = 0.0f;
+        float phase = 0.0f;
+        float phaseInc = 0.0f;
+    };
+    std::array<Voice, kMaxVoices> mVoices {};
+
+    // Pre-delay line (mono input before diffusion)
+    std::array<float, kMaxDelaySamples> mPreDelayLine {};
+    int mPreDelayWritePos = 0;
+
+    // Comb section (L/R use slightly different delay lengths for width)
+    std::array<std::array<float, kMaxDelaySamples>, kNumCombs> mCombDelayL {};
+    std::array<std::array<float, kMaxDelaySamples>, kNumCombs> mCombDelayR {};
+    std::array<int, kNumCombs> mCombWritePosL {};
+    std::array<int, kNumCombs> mCombWritePosR {};
+    std::array<int, kNumCombs> mCombDelayLenL {};
+    std::array<int, kNumCombs> mCombDelayLenR {};
+    std::array<float, kNumCombs> mCombDampStateL {};
+    std::array<float, kNumCombs> mCombDampStateR {};
+
+    // All-pass diffusion section
+    std::array<std::array<float, kMaxDelaySamples>, kNumAllpass> mAllpassDelayL {};
+    std::array<std::array<float, kMaxDelaySamples>, kNumAllpass> mAllpassDelayR {};
+    std::array<int, kNumAllpass> mAllpassWritePosL {};
+    std::array<int, kNumAllpass> mAllpassWritePosR {};
+    std::array<int, kNumAllpass> mAllpassDelayLenL {};
+    std::array<int, kNumAllpass> mAllpassDelayLenR {};
 };
 
 } // namespace AegisAudio

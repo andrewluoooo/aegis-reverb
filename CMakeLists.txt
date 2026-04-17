@@ -31,7 +31,7 @@ endif()
 # Disable extras we don't need to keep configure/build times short.
 # ---------------------------------------------------------------------------
 set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES  OFF CACHE BOOL "" FORCE)
-set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES ON  CACHE BOOL "" FORCE)
 set(SMTG_ENABLE_VSTGUI_SUPPORT        ON  CACHE BOOL "" FORCE)
 
 add_subdirectory(${VST3_SDK_ROOT} vst3sdk_build EXCLUDE_FROM_ALL)

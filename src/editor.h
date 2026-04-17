@@ -31,6 +31,7 @@ public:
     void valueChanged(VSTGUI::CControl* pControl) SMTG_OVERRIDE;
 
 private:
+    VSTGUI::CSlider* mDryWetSlider = nullptr;
     VSTGUI::CSlider* mGainSlider = nullptr;
 };
 

@@ -5,6 +5,10 @@ out/
 # Tooling caches (clangd, CMake user files, etc.)
 .cache/
 
+# Python bytecode
+__pycache__/
+*.py[cod]
+
 # VST3 SDK — clone separately (see CMakeLists.txt); too large for most repos
 vst3sdk/
 vst3dsk/

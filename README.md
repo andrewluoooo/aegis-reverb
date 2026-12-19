@@ -36,3 +36,11 @@ Options:
 ./scripts/build-and-install-vst3.sh --copy
 ./scripts/build-and-install-vst3.sh --build-dir /path/to/build
 ```
+
+## Local plugin host
+
+Builds and launches JUCE's `AudioPluginHost` 
+
+```bash
+./scripts/run-plugin-host.sh
+```

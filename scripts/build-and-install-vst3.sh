@@ -14,6 +14,7 @@ BUILD_DIR="${REPO_ROOT}/build"
 BUILD_TYPE="Debug"
 PLUGIN_NAME="AegisReverb"
 INSTALL_MODE="symlink"
+DEST_DIR="${HOME}/Library/Audio/Plug-Ins/VST3"
 
 usage() {
   cat <<'EOF'
@@ -67,14 +68,23 @@ fi
 echo "Building ${PLUGIN_NAME} (${BUILD_TYPE})..."
 cmake --build "${BUILD_DIR}" --config "${BUILD_TYPE}"
 
-INSTALL_SCRIPT="${SCRIPT_DIR}/install-vst3.sh"
 SOURCE_PATH="${BUILD_DIR}/VST3/${BUILD_TYPE}/${PLUGIN_NAME}.vst3"
+if [[ ! -d "${SOURCE_PATH}" ]]; then
+  echo "Source bundle not found: ${SOURCE_PATH}" >&2
+  exit 1
+fi
+
+mkdir -p "${DEST_DIR}"
+DEST_PATH="${DEST_DIR}/$(basename "${SOURCE_PATH}")"
 
 echo "Installing ${SOURCE_PATH}..."
+rm -rf "${DEST_PATH}"
 if [[ "${INSTALL_MODE}" == "copy" ]]; then
-  "${INSTALL_SCRIPT}" --source "${SOURCE_PATH}" --copy
+  cp -R "${SOURCE_PATH}" "${DEST_PATH}"
+  echo "  Copied to ${DEST_PATH}"
 else
-  "${INSTALL_SCRIPT}" --source "${SOURCE_PATH}"
+  ln -s "${SOURCE_PATH}" "${DEST_PATH}"
+  echo "  Symlinked ${DEST_PATH} -> ${SOURCE_PATH}"
 fi
 
 echo "Build and install complete."

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "public.sdk/source/vst/vstguieditor.h"
-#include "vstgui/lib/controls/cslider.h"
+#include "vstgui/lib/controls/cknob.h"
 #include "vstgui/lib/controls/ctextlabel.h"
 #include "parameters.h"
 
@@ -10,7 +10,7 @@ namespace AegisAudio {
 // ---------------------------------------------------------------------------
 // AegisReverbEditor
 //
-// Simple VSTGUI editor with a horizontal gain slider.
+// Simple VSTGUI editor with Dry/Wet and Gain knobs.
 // ---------------------------------------------------------------------------
 class AegisReverbEditor : public Steinberg::Vst::VSTGUIEditor,
                           public VSTGUI::IControlListener
@@ -31,8 +31,8 @@ public:
     void valueChanged(VSTGUI::CControl* pControl) SMTG_OVERRIDE;
 
 private:
-    VSTGUI::CSlider* mDryWetSlider = nullptr;
-    VSTGUI::CSlider* mGainSlider = nullptr;
+    VSTGUI::CKnob* mDryWetKnob = nullptr;
+    VSTGUI::CKnob* mGainKnob = nullptr;
 };
 
 } // namespace AegisAudio

@@ -12,3 +12,6 @@ __pycache__/
 # VST3 SDK — clone separately (see CMakeLists.txt); too large for most repos
 vst3sdk/
 vst3dsk/
+
+# JUCE — clone separately for the AudioPluginHost dev host
+juce/

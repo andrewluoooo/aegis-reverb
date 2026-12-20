@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.25)
 project(AegisReverb VERSION 1.0.0)
 
+# Generate compile_commands.json for clang-tidy (see scripts/lint.sh).
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(APPLE)
     enable_language(OBJCXX)
